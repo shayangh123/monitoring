@@ -1,0 +1,7 @@
+- targets:
+    - "YOUR_SERVER_IP:9113"
+
+  labels:
+    server: server-01
+    env: production
+    role: nginx

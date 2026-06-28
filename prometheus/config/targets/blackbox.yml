@@ -1,0 +1,23 @@
+- targets:
+    - https://your-app.example.com
+
+  labels:
+    server: app-prod
+    env: production
+    role: api
+
+- targets:
+    - https://your-app-dev.example.com
+
+  labels:
+    server: app-dev
+    env: development
+    role: api
+
+- targets:
+    - https://your-panel.example.com
+
+  labels:
+    server: panel
+    env: production
+    role: website

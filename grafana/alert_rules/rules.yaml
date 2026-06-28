@@ -1,0 +1,335 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: infrastructure
+      folder: monitoring
+      interval: 1m
+      rules:
+        - uid: bfnt9tx86no5cb
+          title: nginx
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_PROMETHEUS_DATASOURCE_UID
+              model:
+                editorMode: builder
+                expr: nginx_up{job="nginx"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: eq
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          keepFiringFor: 1m
+          annotations:
+            description: 'Job: {{ $labels.job }} | Instance: {{ $labels.instance }}  {{ $labels.server}}  has been unreachable'
+            summary: Nginx is DOWN on {{ $labels.instance }} {{ $labels.server}}
+          isPaused: false
+          notification_settings:
+            receiver: webhook
+            group_interval: 1m
+            repeat_interval: 5m
+        - uid: bfnw3hnpla1ogd
+          title: redis
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_PROMETHEUS_DATASOURCE_UID
+              model:
+                editorMode: builder
+                expr: redis_up{job="redis"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: eq
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          annotations:
+            description: 'Job: {{ $labels.job }} | Instance: {{ $labels.instance }} has been unreachable'
+            summary: "\U0001F534 Redis is DOWN on SERVER: {{ $labels.server }}"
+          isPaused: false
+          notification_settings:
+            receiver: webhook
+            group_interval: 1m
+            repeat_interval: 5m
+        - uid: cfnw4v4hyt79ca
+          title: server
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_PROMETHEUS_DATASOURCE_UID
+              model:
+                editorMode: builder
+                expr: up{job="node"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: eq
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 1m
+          annotations:
+            description: 'Job: {{ $labels.job }} | Instance: {{ $labels.instance }} has been unreachable'
+            summary: "\U0001F534 server is DOWN on SERVER: {{ $labels.server }}"
+          isPaused: false
+          notification_settings:
+            receiver: webhook
+            group_interval: 1m
+            repeat_interval: 5m
+        - uid: efnw500885hj4d
+          title: PostgreSQL
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_PROMETHEUS_DATASOURCE_UID
+              model:
+                editorMode: builder
+                expr: pg_up{job="postgres"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: eq
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 1m
+          annotations:
+            description: 'Job: {{ $labels.job }} | Instance: {{ $labels.instance }} has been unreachable'
+            summary: "\U0001F534 postgresSQL is DOWN on SERVER: {{ $labels.server }}"
+          isPaused: false
+          notification_settings:
+            receiver: webhook
+            group_interval: 1m
+            repeat_interval: 5m
+        - uid: cfnw59yxk8dtsb
+          title: DRF
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_PROMETHEUS_DATASOURCE_UID
+              model:
+                editorMode: builder
+                expr: up{job="django"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: eq
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 1m
+          annotations:
+            description: 'Job: {{ $labels.job }} | Instance: {{ $labels.instance }} has been unreachable'
+            summary: "\U0001F534 DRF is DOWN on SERVER: {{ $labels.server }}"
+          isPaused: false
+          notification_settings:
+            receiver: webhook
+            group_interval: 1m
+            repeat_interval: 5m
+        - uid: bfnw5ifb9b4e8b
+          title: Minio
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: YOUR_PROMETHEUS_DATASOURCE_UID
+              model:
+                editorMode: builder
+                expr: up{job="minio"}
+                instant: true
+                intervalMs: 1000
+                legendFormat: __auto
+                maxDataPoints: 43200
+                range: false
+                refId: A
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: eq
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          for: 1m
+          annotations:
+            description: 'Job: {{ $labels.job }} | Instance: {{ $labels.instance }} has been unreachable'
+            summary: "\U0001F534 Minio is DOWN on SERVER: {{ $labels.server }}"
+          isPaused: false
+          notification_settings:
+            receiver: webhook
+            group_interval: 1m

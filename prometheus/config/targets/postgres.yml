@@ -1,0 +1,7 @@
+- targets:
+    - "YOUR_SERVER_IP:9187"
+
+  labels:
+    server: server-01
+    env: production
+    role: postgres

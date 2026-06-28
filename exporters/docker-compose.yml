@@ -1,0 +1,111 @@
+services:
+  node_exporter:
+    image: prom/node-exporter:latest
+    container_name: node_exporter
+    restart: always
+    ports:
+      - "9100:9100"
+    volumes:
+      - "/:/host:ro,rslave"
+    command:
+      - '--path.rootfs=/host'
+    profiles:
+      - common
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+    profiles:
+      - docker
+
+  postgres_exporter:
+    image: prometheuscommunity/postgres-exporter:latest
+    container_name: postgres_exporter
+    restart: always
+    ports:
+      - "9187:9187"
+    environment:
+      DATA_SOURCE_NAME: "${POSTGRES_DSN}"
+    profiles:
+      - postgres
+
+  redis_exporter:
+    image: oliver006/redis_exporter:latest
+    container_name: redis_exporter
+    restart: always
+    ports:
+      - "9121:9121"
+    environment:
+      REDIS_ADDR: "${REDIS_ADDR}"
+    profiles:
+      - redis
+
+  elasticsearch_exporter:
+    image: prometheuscommunity/elasticsearch-exporter:latest
+    container_name: elasticsearch_exporter
+    restart: always
+    ports:
+      - "9114:9114"
+    command:
+      - '--es.uri=${ELASTICSEARCH_URI}'
+    profiles:
+      - elasticsearch
+
+  nginx_exporter:
+    image: nginx/nginx-prometheus-exporter:latest
+    container_name: nginx_exporter
+    restart: always
+    ports:
+      - "9113:9113"
+    command:
+      - '-nginx.scrape-uri=http://host.docker.internal/nginx_status'
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles:
+      - nginx
+
+  nginx_exporter_ssl:
+    image: nginx/nginx-prometheus-exporter:latest
+    container_name: nginx_exporter_ssl
+    restart: always
+    ports:
+      - "9113:9113"
+    command:
+      - --nginx.scrape-uri=https://host.docker.internal/nginx_status
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles:
+      - nginx_ssl
+
+  flower:
+    image: mher/flower:latest
+    container_name: flower
+    restart: always
+    ports:
+      - "5555:5555"
+    environment:
+      CELERY_BROKER_URL: "${CELERY_BROKER_URL}"
+      FLOWER_UNAUTHENTICATED_API: "true"
+    profiles:
+      - celery
+
+  blackbox_exporter:
+    image: prom/blackbox-exporter:latest
+    container_name: blackbox_exporter
+    restart: always
+    ports:
+      - "9115:9115"
+    volumes:
+      - ./blackbox:/config
+    command:
+      - '--config.file=/config/blackbox.yml'
+    profiles:
+      - blackbox_exporter

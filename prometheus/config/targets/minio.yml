@@ -1,0 +1,8 @@
+- targets:
+    - "YOUR_SERVER_IP:9000"
+
+  labels:
+    server: check_up_prod
+    env: production
+    role: minio
+

@@ -1,0 +1,15 @@
+- targets:
+    - "your-app.example.com"
+
+  labels:
+    server: app-prod
+    env: production
+    role: django
+
+- targets:
+    - "your-app-dev.example.com"
+
+  labels:
+    server: app-dev
+    env: development
+    role: django
